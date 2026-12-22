@@ -11,8 +11,9 @@ typeattribute system_server sensor_service_server;
 typeattribute system_server stats_service_server;
 typeattribute system_server bpfdomain;
 
-# Allow system_server to update the boot hash used by integrity services.
-set_prop(system_server, bootloader_prop)
+# Allow system_server to publish only the derived boot hash used by the
+# integrity fallback; it must not be able to rewrite arbitrary ro.boot.* data.
+set_prop(system_server, trickystore_boot_hash_prop)
 
 # Define a type for tmpfs-backed ashmem regions.
 tmpfs_domain(system_server)

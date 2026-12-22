@@ -1083,6 +1083,10 @@ persist.sys.test_harness u:object_r:test_harness_prop:s0 exact bool
 
 ro.arch u:object_r:build_prop:s0 exact string
 
+# TrickyStore publishes only this derived boot hash from system_server.  Keep
+# it separate from the vendor-owned bootloader property namespace.
+ro.boot.vbmeta.digest    u:object_r:trickystore_boot_hash_prop:s0 exact string
+
 # ro.boot. properties are set based on kernel commandline arguments, which are vendor owned.
 ro.boot.                   u:object_r:bootloader_prop:s0
 ro.boot.avb_version        u:object_r:bootloader_prop:s0 exact string
